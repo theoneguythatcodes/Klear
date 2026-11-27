@@ -3,26 +3,262 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Klear</title>
+    <title>Klear — Editor de Animación</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-    <header>
-        <h1>Klear</h1>
-        <p>Tu aplicación web está lista para empezar</p>
+
+    <!-- ========== TOP BAR ========== -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Klear</span>
+            </div>
+            <nav class="menu">
+                <button class="menu-btn">Archivo</button>
+                <button class="menu-btn">Editar</button>
+                <button class="menu-btn">Vista</button>
+                <button class="menu-btn">Ayuda</button>
+            </nav>
+        </div>
+
+        <div class="topbar-center">
+            <div class="playback-controls">
+                <button class="ctrl-btn" title="Ir al inicio" id="btn-first">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="ctrl-btn" title="Frame anterior" id="btn-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="ctrl-btn play" title="Reproducir / Pausar" id="btn-play">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="ctrl-btn" title="Frame siguiente" id="btn-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="ctrl-btn" title="Ir al final" id="btn-last">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+
+            <div class="frame-info">
+                <span id="current-frame">1</span>
+                <span class="separator">/</span>
+                <span id="total-frames">24</span>
+                <span class="fps-label">fps</span>
+                <select id="fps-select" class="fps-select">
+                    <option value="12">12</option>
+                    <option value="24" selected>24</option>
+                    <option value="30">30</option>
+                    <option value="60">60</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <button class="tool-btn" title="Guardar proyecto (.kproj)">
+                <i class="fas fa-save"></i>
+            </button>
+            <button class="tool-btn" title="Exportar">
+                <i class="fas fa-file-export"></i>
+            </button>
+            <button class="tool-btn primary" title="Generar in-betweens">
+                <i class="fas fa-magic"></i>
+                <span>In-betweens</span>
+            </button>
+        </div>
     </header>
 
-    <main>
-        <section class="card">
-            <h2>Bienvenido</h2>
-            <p>Este es el punto de partida de tu proyecto. Edita los archivos HTML, CSS y JavaScript para construir algo increíble.</p>
-            <button id="btn-accion">Haz clic aquí</button>
-            <p id="mensaje" class="mensaje"></p>
-        </section>
-    </main>
+    <!-- ========== MAIN WORKSPACE ========== -->
+    <div class="workspace">
 
-    <footer>
-        <p>Hecho con ❤️</p>
+        <!-- LEFT SIDEBAR: Tools + Layers -->
+        <aside class="sidebar left-sidebar">
+            <div class="panel tools-panel">
+                <h3 class="panel-title">Herramientas</h3>
+                <div class="tools-grid">
+                    <button class="tool active" title="Seleccionar (V)" data-tool="select">
+                        <i class="fas fa-mouse-pointer"></i>
+                    </button>
+                    <button class="tool" title="Mover (M)" data-tool="move">
+                        <i class="fas fa-arrows-alt"></i>
+                    </button>
+                    <button class="tool" title="Rectángulo (R)" data-tool="rect">
+                        <i class="fas fa-square"></i>
+                    </button>
+                    <button class="tool" title="Círculo (C)" data-tool="circle">
+                        <i class="fas fa-circle"></i>
+                    </button>
+                    <button class="tool" title="Texto (T)" data-tool="text">
+                        <i class="fas fa-font"></i>
+                    </button>
+                    <button class="tool" title="Rotar" data-tool="rotate">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel layers-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">Capas</h3>
+                    <button class="icon-btn" title="Nueva capa">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="layers-list" id="layers-list">
+                    <div class="layer-item active">
+                        <i class="fas fa-eye"></i>
+                        <span class="layer-name">Capa 1</span>
+                        <i class="fas fa-lock-open"></i>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CENTER: Stage -->
+        <main class="stage-area">
+            <div class="stage-toolbar">
+                <span class="stage-label">Escenario</span>
+                <div class="zoom-controls">
+                    <button class="icon-btn" id="zoom-out"><i class="fas fa-search-minus"></i></button>
+                    <span id="zoom-level">100%</span>
+                    <button class="icon-btn" id="zoom-in"><i class="fas fa-search-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="stage-container" id="stage-container">
+                <div class="stage" id="stage">
+                    <!-- Los elementos de animación aparecerán aquí -->
+                    <div class="stage-guide horizontal"></div>
+                    <div class="stage-guide vertical"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- RIGHT SIDEBAR: Properties + Easing -->
+        <aside class="sidebar right-sidebar">
+            <div class="panel properties-panel">
+                <h3 class="panel-title">Propiedades</h3>
+                <div class="props-content" id="properties">
+                    <div class="empty-state">
+                        <i class="fas fa-cube"></i>
+                        <p>Selecciona un elemento</p>
+                    </div>
+
+                    <!-- Se llenará dinámicamente -->
+                    <div class="props-form" style="display:none;">
+                        <div class="prop-group">
+                            <label>Posición</label>
+                            <div class="prop-row">
+                                <div class="prop-field">
+                                    <span>X</span>
+                                    <input type="number" id="prop-x" value="0">
+                                </div>
+                                <div class="prop-field">
+                                    <span>Y</span>
+                                    <input type="number" id="prop-y" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-group">
+                            <label>Tamaño</label>
+                            <div class="prop-row">
+                                <div class="prop-field">
+                                    <span>W</span>
+                                    <input type="number" id="prop-w" value="100">
+                                </div>
+                                <div class="prop-field">
+                                    <span>H</span>
+                                    <input type="number" id="prop-h" value="100">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-group">
+                            <label>Rotación</label>
+                            <div class="prop-row">
+                                <div class="prop-field full">
+                                    <span>°</span>
+                                    <input type="number" id="prop-rotation" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="prop-group">
+                            <label>Opacidad</label>
+                            <div class="prop-row">
+                                <input type="range" id="prop-opacity" min="0" max="100" value="100">
+                                <span id="opacity-value">100%</span>
+                            </div>
+                        </div>
+
+                        <div class="prop-group">
+                            <label>Color</label>
+                            <div class="prop-row">
+                                <input type="color" id="prop-color" value="#38bdf8">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel easing-panel">
+                <h3 class="panel-title">Curva de Easing</h3>
+                <div class="easing-presets">
+                    <button class="easing-btn active" data-easing="linear">Linear</button>
+                    <button class="easing-btn" data-easing="ease-in">Ease In</button>
+                    <button class="easing-btn" data-easing="ease-out">Ease Out</button>
+                    <button class="easing-btn" data-easing="ease-in-out">Ease In-Out</button>
+                    <button class="easing-btn" data-easing="bounce">Bounce</button>
+                    <button class="easing-btn" data-easing="custom">Custom</button>
+                </div>
+                <div class="easing-canvas-wrap">
+                    <canvas id="easing-canvas" width="220" height="140"></canvas>
+                </div>
+                <p class="easing-hint">Arrastra los puntos para personalizar la curva</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ========== TIMELINE ========== -->
+    <footer class="timeline">
+        <div class="timeline-header">
+            <div class="timeline-left">
+                <button class="icon-btn" title="Agregar keyframe" id="btn-add-keyframe">
+                    <i class="fas fa-diamond"></i>
+                </button>
+                <button class="icon-btn" title="Eliminar keyframe">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="timeline-ruler" id="timeline-ruler">
+                <!-- Los números de frame se generan con JS -->
+            </div>
+            <div class="timeline-right">
+                <span class="timeline-label">Timeline</span>
+            </div>
+        </div>
+
+        <div class="timeline-body">
+            <div class="timeline-tracks" id="timeline-tracks">
+                <div class="track">
+                    <div class="track-label">Capa 1</div>
+                    <div class="track-content">
+                        <div class="keyframe" style="left: 0%" title="Frame 1"></div>
+                        <div class="keyframe" style="left: 50%" title="Frame 12"></div>
+                        <div class="keyframe" style="left: 100%" title="Frame 24"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="playhead" id="playhead">
+                <div class="playhead-head"></div>
+                <div class="playhead-line"></div>
+            </div>
+        </div>
     </footer>
 
     <script src="js/script.js"></script>
