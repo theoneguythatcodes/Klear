@@ -1,37 +1,46 @@
 # Klear
 
-Aplicación web construida con **HTML**, **CSS** y **JavaScript**.
+**Editor de animación web** pensado para animadores.
 
-## Estructura del proyecto
+Soporta keyframes, curvas de easing y un interpolador que sugiere in-betweens entre poses principales. Ideal para flujos de 12 o 24 fps.
+
+## Estado actual
+
+- Frontend completo (HTML + CSS)
+- Interfaz de editor profesional
+- Timeline, herramientas, propiedades y panel de easing
+- Preparado para el formato de proyecto `.kproj`
+
+## Estructura
 
 ```
 Klear/
-├── index.html      # Página principal
+├── index.html          # Interfaz del editor
 ├── css/
-│   └── style.css   # Estilos
+│   └── style.css     # Estilos del editor
 ├── js/
-│   └── script.js   # Lógica JavaScript
+│   └── script.js     # Lógica (en desarrollo)
 └── README.md
 ```
 
-## Cómo usarlo
+## Cómo verlo
 
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/theoneguythatcodes/Klear.git
-   ```
+```bash
+git clone https://github.com/theoneguythatcodes/Klear.git
+cd Klear
+npx serve .
+```
 
-2. Abre `index.html` en tu navegador, o usa un servidor local:
-   ```bash
-   npx serve .
-   ```
+O simplemente abre `index.html` en el navegador.
 
 ## Próximos pasos
 
-- Personaliza el diseño en `css/style.css`
-- Agrega interactividad en `js/script.js`
-- Expande el HTML según las necesidades de tu app
+- [ ] Sistema de elementos en el stage
+- [ ] Keyframes funcionales
+- [ ] Interpolador de in-betweens
+- [ ] Guardar / cargar proyectos `.kproj`
+- [ ] Exportación
 
 ---
 
-Hecho con ❤️
+Hecho con ❤️ para animadores
